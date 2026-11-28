@@ -10,23 +10,18 @@ Ce portfolio présente un développeur technique qui évolue vers la sécurité,
 
 ## Fonctionnalités
 
-- **Header / Navigation** : barre sticky avec effet blur, menu hamburger responsive
-- **Hero** : particules animées, formes géométriques, CTA principaux
-- **Pages multiples** : Accueil, À propos, Contact, Projets, Services, Compétences
-- **Chatbot interactif** : assistant virtuel avec animations et réponses contextuelles
-- **Formulaire de contact** : route API avec Nodemailer, validation et notifications
-- **Palette « Liquid Lava »** : configuration Tailwind personnalisée
+- **Accueil en grille bento** : globe, nuage de technologies, terminal animé, projets défilants
+- **Thèmes clair et sombre** : sélecteur dans l'en-tête
+- **Pages** : Accueil, À propos, Compétences, Projets, Services, Contact
+- **Chatbot** : réponses par mots-clés
+- **Formulaire de contact** : ouvre la messagerie du visiteur (`mailto:`)
 
 ## Technologies
 
-- **Framework** : Next.js 15 (App Router, Turbopack)
-- **Langage** : TypeScript
-- **Styles** : Tailwind CSS v4 et configuration personnalisée
-- **Composants** : React 19
-- **Icônes** : Lucide React
-- **Animations** : Framer Motion
-- **E-mails** : Nodemailer avec Outlook
-- **SEO** : API metadata de Next.js
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 3, composants Magic UI et shadcn/ui
+- Framer Motion, cobe, next-themes
+- Design adapté du modèle [cook](https://github.com/engageintellect/cook)
 
 ### Palette de couleurs
 
@@ -43,7 +38,7 @@ Ce portfolio présente un développeur technique qui évolue vers la sécurité,
 
 ### Prérequis
 
-- Node.js 18 ou supérieur
+- Node.js 20.9 ou supérieur
 - npm (ou yarn)
 
 ### Étapes
@@ -56,11 +51,6 @@ cd HK
 # Installer les dépendances
 npm install
 
-# Configuration e-mail (optionnelle)
-cp .env.local.example .env.local
-# Renseigner les variables dans .env.local
-# (voir EMAIL_SETUP.md)
-
 # Lancer le serveur de développement
 npm run dev
 ```
@@ -70,7 +60,7 @@ Le site est alors accessible sur [http://localhost:3000](http://localhost:3000).
 ## Scripts disponibles
 
 ```bash
-npm run dev      # Serveur de développement avec Turbopack
+npm run dev      # Serveur de développement
 npm run build    # Build de production
 npm run start    # Serveur de production
 npm run lint     # Vérification du code
@@ -79,26 +69,8 @@ npm run lint     # Vérification du code
 ## Structure du projet
 
 ```
-src/
-├── app/
-│   ├── layout.tsx          # Layout principal avec SEO
-│   ├── page.tsx            # Page d'accueil
-│   ├── globals.css         # Styles globaux et variables CSS
-│   ├── about/              # Page À propos
-│   ├── contact/            # Page Contact
-│   ├── projects/           # Page Projets
-│   ├── services/           # Page Services
-│   ├── skills/             # Page Compétences
-│   └── api/
-│       └── contact/        # Route API pour l'envoi d'e-mails
-├── components/
-│   ├── ui/                 # Composants réutilisables
-│   │   ├── Button.tsx      # Bouton avec variantes
-│   │   ├── Card.tsx        # Carte avec effets hover
-│   │   ├── Icon.tsx        # Icônes Lucide React
-│   │   └── ChatBot.tsx     # Chatbot interactif
-│   ├── sections/           # Sections du portfolio
-│   │   ├── Hero.tsx        # Section Hero avec particules
-│   │   ├── HomeHero.tsx    # Hero de la page d'accueil
-│   │   ├── PageHero.tsx    # Hero des pages internes
-│   │   ├── About.t
+app/          # pages (App Router)
+components/   # grille bento, en-tête, chatbot, effets (magicui/, ui/)
+lib/          # contenu du site (constants.ts) et utilitaires
+public/       # images
+```
