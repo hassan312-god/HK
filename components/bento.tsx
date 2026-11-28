@@ -1,63 +1,79 @@
 "use client";
 
-import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import Image from "next/image";
+import { AnimatedBeamMultipleOutputs } from "@/components/animated-beam-multiple-outputs";
 import { BentoCard, BentoGrid } from "@/components/magicui/bento-grid";
 import Marquee from "@/components/magicui/marquee";
 import RetroGrid from "@/components/magicui/retro-grid";
 import Ripple from "@/components/magicui/ripple";
 import { AnimatedSpan, Terminal, TypingAnimation } from "@/components/magicui/terminal";
+import EmailForm from "@/components/email-form";
 import GlobeAndStars from "@/components/globe-and-stars";
 import Hero from "@/components/hero";
 import Orbit from "@/components/orbit";
+import SkillsDonut from "@/components/skills-donut";
 import Technologies from "@/components/technologies";
-import { Button } from "@/components/ui/button";
-import { IT_PROJECTS, IT_SERVICES, PERSONAL_INFO, WEB_PROJECTS, WEB_SERVICES } from "@/lib/constants";
+import ThemeToggle from "@/components/theme-toggle";
+import { IT_PROJECTS, PERSONAL_INFO, SOCIAL_LINKS, WEB_PROJECTS } from "@/lib/constants";
 
 const fill = "absolute inset-0";
 const fade = "[mask-image:linear-gradient(to_top,transparent_25%,#000_70%)]";
+const tile = "rounded-xl border bg-muted/40 p-4";
+const repo = `${SOCIAL_LINKS[0].url}/HK`;
+
+const domains = [
+  { name: "Web", body: "Des sites beaux, responsives et performants." },
+  { name: "Systèmes", body: "Linux, services et serveurs." },
+  { name: "Réseaux", body: "Configuration et dépannage." },
+  { name: "Sécurité", body: "Audit et protection des systèmes." },
+  { name: "IA", body: "Assistants vocaux et automatisation." },
+];
+
+const projects = [...WEB_PROJECTS, ...IT_PROJECTS];
+const columns = [projects.slice(0, 3), projects.slice(3)];
 
 const features = [
   {
     key: "hero",
     className: "col-span-3 md:col-span-2",
-    background: <div className={fill}><Hero /></div>,
+    background: (
+      <>
+        <div className={fill}><Hero /></div>
+        <div className="absolute right-0 top-0 z-50"><ThemeToggle /></div>
+      </>
+    ),
   },
   {
     key: "about",
-    name: "À propos",
-    description: "Web, systèmes, réseaux et sécurité.",
+    name: "Je suis Hassan",
+    description: "Développeur web et apprenti IT : web, Linux, réseaux et cybersécurité.",
     href: "/about",
     cta: "Mon parcours",
     className: "col-span-3 md:col-span-1",
     background: (
-      <div className="absolute inset-x-0 top-0 flex h-3/5 flex-col items-center justify-center gap-3">
-        <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#F67011] to-[#873800] text-3xl font-bold text-white">
-          {PERSONAL_INFO.initials}
+      <>
+        <div className="absolute inset-x-0 top-0 h-3/4 [mask-image:linear-gradient(to_top,transparent_5%,#000_50%)]">
+          <Image src="/portrait.png" alt={PERSONAL_INFO.name} fill priority sizes="(min-width: 768px) 340px, 100vw" className="object-cover object-top" />
         </div>
-        <div className="flex items-center gap-2 text-sm text-muted-foreground">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
-          Disponible en freelance
+        <div className="absolute right-2 top-2 flex items-center gap-2 rounded-lg bg-background px-4 py-2 text-xs text-muted-foreground">
+          <span className="h-3 w-3 animate-pulse rounded-full bg-emerald-400" /> disponible
         </div>
-        <div className="flex items-center gap-1 text-sm text-muted-foreground">
-          <MapPin className="h-4 w-4 text-primary" /> {PERSONAL_INFO.location}
-        </div>
-      </div>
+      </>
     ),
   },
   {
-    key: "services",
-    name: "Services",
-    description: "Du site web à l'infrastructure.",
+    key: "domains",
+    name: "Domaines",
+    description: "Résoudre des problèmes avec du code.",
     href: "/services",
-    cta: "Voir les tarifs",
+    cta: "Voir les services",
     className: "col-span-3 md:col-span-1",
     background: (
       <Marquee pauseOnHover className="absolute top-8 [--duration:40s]">
-        {[...WEB_SERVICES, ...IT_SERVICES].map((s) => (
-          <figure key={s.id} className="w-44 rounded-xl border bg-muted/40 p-4">
-            <figcaption className="font-bold">{s.title}</figcaption>
-            <p className="mt-2 text-xs text-primary">{s.pricing}</p>
+        {domains.map((d) => (
+          <figure key={d.name} className={`${tile} h-40 w-40`}>
+            <figcaption className="text-lg font-bold">{d.name}</figcaption>
+            <p className="mt-2 text-xs text-muted-foreground">{d.body}</p>
           </figure>
         ))}
       </Marquee>
@@ -66,65 +82,102 @@ const features = [
   {
     key: "skills",
     name: "Technologies",
-    description: "Les outils avec lesquels je construis et j'apprends.",
+    description: "Des technologies récentes et éprouvées pour des applications solides et sûres.",
     href: "/skills",
     cta: "Mes compétences",
     className: "col-span-3 md:col-span-2",
     background: (
-      <div className="absolute left-1/2 top-0 aspect-square h-[68%] -translate-x-1/2">
+      <div className={`absolute left-1/2 top-0 aspect-square h-full -translate-x-1/2 ${fade}`}>
         <Technologies />
       </div>
     ),
   },
   {
-    key: "terminal",
-    name: "IT & Sécurité",
-    description: "Linux, réseaux et cybersécurité en formation.",
-    href: "/skills",
-    cta: "En savoir plus",
+    key: "ai",
+    name: "Intégrations IA",
+    description: "Chatbots, assistants vocaux, automatisation et plus.",
+    href: "/projects",
+    cta: "Voir les projets",
     className: "col-span-3 md:col-span-2",
+    background: (
+      <AnimatedBeamMultipleOutputs className="absolute right-0 top-4 h-[300px] w-full !border-none !bg-transparent !shadow-none [mask-image:linear-gradient(to_top,transparent_10%,#000_100%)]" />
+    ),
+  },
+  {
+    key: "orbit",
+    name: "Déploiements fluides",
+    description: "Push, build, deploy.",
+    className: "col-span-3 md:col-span-1",
+    background: <div className={`${fill} ${fade}`}><Orbit /></div>,
+  },
+  {
+    key: "location",
+    name: "Portée mondiale",
+    description: "Basé à Dakar, Médina. Disponible à distance.",
+    className: "col-span-3",
+    background: <div className={`${fill} ${fade}`}><GlobeAndStars /></div>,
+  },
+  {
+    key: "stars",
+    name: "GitHub Stars",
+    description: "Ajoutez une étoile à ce dépôt pour me soutenir.",
+    href: repo,
+    cta: "Voir le dépôt",
+    className: "col-span-3 md:col-span-1",
+    background: (
+      <div className="flex h-56 items-center justify-center">
+        <a href={repo} target="_blank" rel="noopener noreferrer" aria-label="Dépôt GitHub" className={`${tile} shadow-xl`}>
+          <Image src="/images/githubstar.webp" alt="" width={56} height={56} />
+        </a>
+      </div>
+    ),
+  },
+  {
+    key: "projects",
+    name: "Mes projets",
+    description: "Quelques réalisations avec les technologies ci-dessus.",
+    href: "/projects",
+    cta: "Tous les projets",
+    className: "col-span-3 md:col-span-2",
+    background: (
+      <div className={`${fill} flex gap-1 px-1 ${fade}`}>
+        {columns.map((column, i) => (
+          <Marquee key={i} vertical pauseOnHover reverse={i === 1} className="w-full [--duration:30s]">
+            {column.map((p) => (
+              <figure key={p.title} className={`${tile} h-36 w-full`}>
+                <figcaption className="font-medium">{p.title}</figcaption>
+                <p className="mt-2 line-clamp-3 text-xs text-muted-foreground">{p.description}</p>
+              </figure>
+            ))}
+          </Marquee>
+        ))}
+      </div>
+    ),
+  },
+  {
+    key: "terminal",
+    name: "Outils de développement",
+    description: "Des pratiques et des workflows modernes.",
+    className: "col-span-3",
     background: (
       <div className="absolute inset-x-4 top-4 flex justify-center">
         <Terminal className="max-w-md">
-          <TypingAnimation>$ whoami</TypingAnimation>
-          <AnimatedSpan>{PERSONAL_INFO.name}</AnimatedSpan>
-          <AnimatedSpan className="text-primary">{PERSONAL_INFO.title}</AnimatedSpan>
-          <AnimatedSpan className="text-green-500">✓ Prêt à collaborer</AnimatedSpan>
+          <TypingAnimation>$ npx create-next-app</TypingAnimation>
+          <AnimatedSpan>✔ Création de l&apos;application...</AnimatedSpan>
+          <AnimatedSpan>✔ Installation des dépendances...</AnimatedSpan>
+          <AnimatedSpan className="text-green-500">✓ Prêt à coder.</AnimatedSpan>
         </Terminal>
       </div>
     ),
   },
   {
-    key: "orbit",
-    name: "Stack",
-    description: "Web, données et serveurs.",
-    className: "col-span-3 md:col-span-1",
-    background: <div className="absolute inset-x-0 top-0 h-3/4"><Orbit /></div>,
-  },
-  {
-    key: "projects",
-    name: "Projets",
-    description: "Une sélection web et infrastructure.",
-    href: "/projects",
-    cta: "Tous les projets",
-    className: "col-span-3",
-    background: (
-      <Marquee pauseOnHover className="absolute top-8 [--duration:35s]">
-        {[...WEB_PROJECTS, ...IT_PROJECTS].map((p) => (
-          <figure key={p.title} className="w-64 rounded-xl border bg-muted/40 p-4">
-            <figcaption className="text-sm font-medium">{p.title}</figcaption>
-            <p className="mt-2 line-clamp-3 text-xs text-muted-foreground">{p.description}</p>
-          </figure>
-        ))}
-      </Marquee>
-    ),
-  },
-  {
-    key: "location",
-    name: "Basé à Dakar",
-    description: "Médina, Sénégal.",
+    key: "stats",
+    name: "En chiffres",
+    description: "Mes compétences web et IT, par catégorie.",
+    href: "/skills",
+    cta: "Le détail",
     className: "col-span-3 md:col-span-2",
-    background: <div className={`${fill} ${fade}`}><GlobeAndStars /></div>,
+    background: <div className={`${fill} ${fade}`}><SkillsDonut /></div>,
   },
   {
     key: "ideas",
@@ -142,12 +195,13 @@ const features = [
     key: "contact",
     className: "col-span-3",
     background: (
-      <div className={`${fill} flex flex-col items-center justify-center gap-4 p-5 text-center`}>
-        <h2 className="z-10 text-5xl font-semibold">Parlons-en.</h2>
-        <p className="z-10 text-muted-foreground">Un projet, une question ? Écrivez-moi.</p>
-        <Button asChild size="lg" className="z-10 gap-2">
-          <Link href="/contact">Me contacter <Mail className="h-5 w-5" /></Link>
-        </Button>
+      <div className={`${fill} flex items-center justify-center p-5`}>
+        <div className="z-10 flex w-full max-w-sm flex-col gap-2">
+          <h2 className="text-5xl font-semibold">Contactez-moi.</h2>
+          <p className="text-muted-foreground">Laissez votre email pour lancer la discussion.</p>
+          <p className="text-xs text-muted-foreground">*Votre email ne sera jamais partagé.</p>
+          <EmailForm />
+        </div>
         <RetroGrid />
       </div>
     ),

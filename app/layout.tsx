@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
 import ChatBot from "@/components/chatbot";
+import HideOnHome from "@/components/hide-on-home";
 import { PERSONAL_INFO, SEO_CONFIG, SOCIAL_LINKS } from "@/lib/constants";
 
 const inter = Inter({ subsets: ["latin"] });
@@ -46,17 +47,18 @@ export default function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem
+          storageKey="hk-theme"
+          enableSystem={false}
           disableTransitionOnChange
         >
-          <Header />
+          <HideOnHome><Header /></HideOnHome>
           <main className="mx-auto w-full max-w-5xl px-2 py-4 lg:px-4 lg:py-8">
             {children}
           </main>
-          <footer className="py-8 text-center text-sm text-muted-foreground">
+          <HideOnHome><footer className="py-8 text-center text-sm text-muted-foreground">
             © {new Date().getFullYear()} {PERSONAL_INFO.name}
-          </footer>
-          <ChatBot />
+          </footer></HideOnHome>
+          <HideOnHome><ChatBot /></HideOnHome>
         </ThemeProvider>
       </body>
     </html>

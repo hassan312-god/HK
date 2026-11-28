@@ -1,36 +1,34 @@
 "use client";
 
-import Link from "next/link";
-import { FolderOpen, Mail } from "lucide-react";
+import { Github, Mail } from "lucide-react";
 import Meteors from "@/components/magicui/meteors";
 import WordPullUp from "@/components/magicui/word-pull-up";
 import BlurIn from "@/components/magicui/blur-in";
 import { FadeIn } from "@/components/magicui/fade-in";
 import { Button } from "@/components/ui/button";
-import { PERSONAL_INFO } from "@/lib/constants";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "@/lib/constants";
 
 export default function Hero() {
   return (
     <div className="relative flex h-full w-full items-center overflow-hidden rounded-lg">
-      <div className="z-10 flex flex-col items-start p-6">
-        <WordPullUp
-          words={PERSONAL_INFO.name}
-          className="text-left text-4xl leading-tight md:text-5xl md:leading-tight lg:text-5xl"
-        />
+      <div className="z-10 flex w-full flex-col items-start p-6">
+        <WordPullUp words="Let's Cook" className="text-left text-5xl md:text-7xl" />
         <BlurIn>
-          <p className="mt-2 text-lg font-semibold text-primary">{PERSONAL_INFO.title}</p>
+          <p className="mt-2 max-w-sm text-lg text-muted-foreground">
+            Je crée des expériences web full-stack soignées, agréables à utiliser et faciles à faire évoluer.
+          </p>
         </BlurIn>
         <FadeIn direction="down">
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Button asChild size="lg">
-              <Link href="/projects" className="gap-2">
-                Mes projets <FolderOpen className="h-5 w-5" />
-              </Link>
+          <div className="mt-6 flex w-full gap-2">
+            <Button asChild size="lg" className="w-36 gap-2">
+              <a href={SOCIAL_LINKS[0].url} target="_blank" rel="noopener noreferrer">
+                GitHub <Github className="h-5 w-5" />
+              </a>
             </Button>
-            <Button asChild size="lg" variant="outline">
-              <Link href="/contact" className="gap-2">
-                Me contacter <Mail className="h-5 w-5" />
-              </Link>
+            <Button asChild size="lg" className="w-36 gap-2">
+              <a href={`mailto:${PERSONAL_INFO.email}`}>
+                Email <Mail className="h-5 w-5" />
+              </a>
             </Button>
           </div>
         </FadeIn>
