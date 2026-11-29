@@ -20,7 +20,7 @@ export const PERSONAL_INFO = {
   title: 'Développeur Web & Apprenti IT',
   email: 'hassan302025@outlook.fr',
   location: 'Dakar, Médina',
-  bio: 'Développeur web passionné avec plusieurs années d\'expérience, je me spécialise dans la création de plateformes dynamiques et intuitives, tout en me formant activement en IT (systèmes, réseaux, infrastructure, sécurité). Ma vision : allier développement web moderne et compétences techniques en administration informatique pour concevoir des solutions complètes, performantes et sécurisées.',
+  bio: 'Développeur web passionné, je me spécialise dans la création de plateformes dynamiques et intuitives, tout en me formant activement en IT (systèmes, réseaux, infrastructure, sécurité). Ma vision : allier développement web moderne et compétences techniques en administration informatique pour concevoir des solutions complètes, performantes et sécurisées.',
 } as const
 
 // Compétences techniques - Développement Web (Avancé)
@@ -28,37 +28,37 @@ export const WEB_SKILLS = [
   {
     category: 'Frontend',
     skills: [
-      { name: 'HTML5', level: 95, icon: 'Code' },
-      { name: 'CSS3', level: 90, icon: 'Css3' },
-      { name: 'JavaScript', level: 92, icon: 'Javascript' },
-      { name: 'TypeScript', level: 88, icon: 'Typescript' },
+      { name: 'HTML5', icon: 'Code' },
+      { name: 'CSS3', icon: 'Css3' },
+      { name: 'JavaScript', icon: 'Javascript' },
+      { name: 'TypeScript', icon: 'Typescript' },
     ]
   },
   {
     category: 'Backend & BDD',
     skills: [
-      { name: 'Supabase', level: 85, icon: 'Database' },
-      { name: 'Firebase', level: 80, icon: 'Database' },
-      { name: 'API REST', level: 88, icon: 'Api' },
-      { name: 'Gestion de données', level: 85, icon: 'Database' },
+      { name: 'Supabase', icon: 'Database' },
+      { name: 'Firebase', icon: 'Database' },
+      { name: 'API REST', icon: 'Api' },
+      { name: 'Gestion de données', icon: 'Database' },
     ]
   },
   {
     category: 'Projets Dynamiques',
     skills: [
-      { name: 'Dashboards Admin', level: 90, icon: 'BarChart3' },
-      { name: 'Interfaces Interactives', level: 88, icon: 'Smartphone' },
-      { name: 'Sites Multi-niveaux', level: 85, icon: 'Layers' },
-      { name: 'Responsive Design', level: 92, icon: 'Smartphone' },
+      { name: 'Dashboards Admin', icon: 'BarChart3' },
+      { name: 'Interfaces Interactives', icon: 'Smartphone' },
+      { name: 'Sites Multi-niveaux', icon: 'Layers' },
+      { name: 'Responsive Design', icon: 'Smartphone' },
     ]
   },
   {
     category: 'UI/UX Design',
     skills: [
-      { name: 'Interfaces Modernes', level: 88, icon: 'Palette' },
-      { name: 'Responsive Design', level: 92, icon: 'Smartphone' },
-      { name: 'Icônes Personnalisées', level: 85, icon: 'Image' },
-      { name: 'Tailwind CSS', level: 90, icon: 'Tailwind' },
+      { name: 'Interfaces Modernes', icon: 'Palette' },
+      { name: 'Responsive Design', icon: 'Smartphone' },
+      { name: 'Icônes Personnalisées', icon: 'Image' },
+      { name: 'Tailwind CSS', icon: 'Tailwind' },
     ]
   }
 ] as const
@@ -68,33 +68,33 @@ export const IT_SKILLS = [
   {
     category: 'Systèmes',
     skills: [
-      { name: 'Linux', level: 70, icon: 'Terminal' },
-      { name: 'Administration Système', level: 65, icon: 'Settings' },
-      { name: 'Gestion des Services', level: 60, icon: 'Server' },
+      { name: 'Linux', icon: 'Terminal' },
+      { name: 'Administration Système', icon: 'Settings' },
+      { name: 'Gestion des Services', icon: 'Server' },
     ]
   },
   {
     category: 'Réseaux',
     skills: [
-      { name: 'Bases Réseaux', level: 75, icon: 'Network' },
-      { name: 'Configuration Réseau', level: 70, icon: 'Wifi' },
-      { name: 'Troubleshooting', level: 65, icon: 'Search' },
+      { name: 'Bases Réseaux', icon: 'Network' },
+      { name: 'Configuration Réseau', icon: 'Wifi' },
+      { name: 'Troubleshooting', icon: 'Search' },
     ]
   },
   {
     category: 'Sécurité & Cloud',
     skills: [
-      { name: 'Sécurité Informatique', level: 70, icon: 'Shield' },
-      { name: 'Cloud Computing', level: 65, icon: 'Cloud' },
-      { name: 'Infrastructure', level: 60, icon: 'Server' },
+      { name: 'Sécurité Informatique', icon: 'Shield' },
+      { name: 'Cloud Computing', icon: 'Cloud' },
+      { name: 'Infrastructure', icon: 'Server' },
     ]
   },
   {
     category: 'Systèmes Vocaux & IA',
     skills: [
-      { name: 'Assistants Vocaux', level: 75, icon: 'Mic' },
-      { name: 'Surveillance PC', level: 80, icon: 'Monitor' },
-      { name: 'Intelligence Artificielle', level: 60, icon: 'Brain' },
+      { name: 'Assistants Vocaux', icon: 'Mic' },
+      { name: 'Surveillance PC', icon: 'Monitor' },
+      { name: 'Intelligence Artificielle', icon: 'Brain' },
     ]
   }
 ] as const
@@ -185,65 +185,60 @@ export const IT_SERVICES = [
   }
 ] as const
 
-// Projets Web
+// Projets publics sur GitHub (descriptions tirées des README)
 export const WEB_PROJECTS = [
   {
-    id: 'project-1',
-    title: 'Dashboard Admin Moderne',
-    description: 'Dashboard d\'administration complet avec gestion des utilisateurs, statistiques en temps réel et interface responsive.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Tailwind CSS'],
-    features: ['Gestion utilisateurs', 'Statistiques temps réel', 'Interface responsive', 'API REST'],
-    challenges: 'Optimisation des performances et gestion de grandes quantités de données',
+    id: 'web-1',
+    title: "CV Craft Pro",
+    description: "Créateur de CV en ligne : un parcours guidé, puis un éditeur libre avec export PDF et PNG.",
+    technologies: ["React","Vite","Supabase","Tailwind CSS"],
+    url: 'https://github.com/hassan312-god/cv-craft-pro',
   },
   {
-    id: 'project-2',
-    title: 'Site E-commerce Multi-niveaux',
-    description: 'Plateforme e-commerce avec différents niveaux d\'accès (client, vendeur, admin) et gestion complète des produits.',
-    technologies: ['HTML5', 'CSS3', 'TypeScript', 'Firebase', 'Responsive Design'],
-    features: ['Multi-niveaux d\'accès', 'Gestion produits', 'Paiements sécurisés', 'Dashboard vendeur'],
-    challenges: 'Architecture complexe multi-niveaux et gestion des permissions',
+    id: 'web-2',
+    title: "G.A Launcher",
+    description: "Launcher de jeux Steam, en site web et en application de bureau.",
+    technologies: ["Vue 3","Electron","Tailwind CSS","GSAP"],
+    url: 'https://github.com/hassan312-god/steam-launch',
   },
   {
-    id: 'project-3',
-    title: 'Interface Interactive PWA',
-    description: 'Application web progressive avec fonctionnalités interactives, mode offline et synchronisation cloud.',
-    technologies: ['HTML5', 'CSS3', 'JavaScript', 'Service Workers', 'Firebase'],
-    features: ['Mode offline', 'Synchronisation cloud', 'Interface interactive', 'Installation native'],
-    challenges: 'Gestion de la synchronisation offline/online et optimisation des performances',
+    id: 'web-3',
+    title: "MCP Skill Generator",
+    description: "Transforme la configuration d'un serveur MCP en un fichier SKILL.md.",
+    technologies: ["React","Vite","Tailwind CSS","Clerk"],
+    url: 'https://github.com/hassan312-god/sturdy-tribble',
+  },
+  {
+    id: 'web-4',
+    title: "Planify",
+    description: "Application web de gestion de rendez-vous avec vue calendrier.",
+    technologies: ["Next.js","TypeScript","Tailwind CSS"],
+    url: 'https://github.com/hassan312-god/planify',
   }
 ] as const
 
-// Projets IT
+// Applications de bureau, IA et outils
 export const IT_PROJECTS = [
   {
     id: 'it-1',
-    title: 'Configuration Serveur Linux',
-    description: 'Mise en place et configuration complète d\'un serveur Linux avec services web, base de données et sécurité.',
-    technologies: ['Linux', 'Apache/Nginx', 'MySQL', 'SSL/TLS', 'Firewall'],
-    features: ['Configuration sécurisée', 'Optimisation performances', 'Sauvegarde automatique'],
-    methodology: 'Best practices Linux Server Administration',
-    status: 'Completed',
-    vulnerabilities: ['Configuration par défaut', 'Ports ouverts', 'Mots de passe faibles'],
+    title: "Halo Studio (bêta)",
+    description: "Application Windows de lumière ambiante et de pointeurs lumineux.",
+    technologies: ["C#",".NET Framework","Windows"],
+    url: 'https://github.com/hassan312-god/halo-studio',
   },
   {
     id: 'it-2',
-    title: 'Infrastructure Réseau',
-    description: 'Conception et mise en place d\'une infrastructure réseau complète avec VLAN, routage et sécurité.',
-    technologies: ['Cisco', 'VLAN', 'Routage', 'Sécurité', 'Monitoring'],
-    features: ['Architecture réseau', 'Configuration VLAN', 'Sécurité périmétrique'],
-    methodology: 'Network Infrastructure Design & Implementation',
-    status: 'In Progress',
-    vulnerabilities: ['VLAN hopping', 'ARP spoofing', 'Man-in-the-middle'],
+    title: "Simlink (prototype)",
+    description: "Relie des jeux de simulation à des assistants IA. Premier adaptateur : Minecraft Java.",
+    technologies: ["Python","MCP","RCON"],
+    url: 'https://github.com/hassan312-god/simlink',
   },
   {
     id: 'it-3',
-    title: 'Système de Surveillance PC',
-    description: 'Développement d\'un système de surveillance et de contrôle à distance des postes de travail.',
-    technologies: ['Python', 'Linux', 'Réseaux', 'Base de données', 'Interface Web'],
-    features: ['Surveillance temps réel', 'Contrôle à distance', 'Rapports automatisés'],
-    methodology: 'System Monitoring & Remote Management',
-    status: 'Completed',
-    vulnerabilities: ['Accès non autorisé', 'Interception de données', 'Privilege escalation'],
+    title: "Sentinel Voice",
+    description: "Assistant vocal pour PC, conçu pour fonctionner principalement hors ligne.",
+    technologies: ["Python","JavaScript"],
+    url: 'https://github.com/hassan312-god/Sentinel',
   }
 ] as const
 

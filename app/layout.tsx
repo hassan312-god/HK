@@ -52,12 +52,21 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <HideOnHome><Header /></HideOnHome>
-          <main className="mx-auto w-full max-w-5xl px-2 py-4 lg:px-4 lg:py-8">
+          <main className="mx-auto w-full max-w-5xl px-2 py-2 lg:px-4 lg:py-4">
             {children}
           </main>
-          <HideOnHome><footer className="py-8 text-center text-sm text-muted-foreground">
-            © {new Date().getFullYear()} {PERSONAL_INFO.name}
-          </footer></HideOnHome>
+          <HideOnHome>
+            <footer className="mx-auto max-w-5xl px-6 pt-10">
+              <div className="flex flex-wrap items-center justify-center gap-4 border-t py-6 text-gray-700 md:justify-between">
+                <p>© {new Date().getFullYear()} {PERSONAL_INFO.name}</p>
+                <ul className="flex gap-8 text-sm">
+                  {SOCIAL_LINKS.map((link) => (
+                    <li key={link.name}><a href={link.url} target="_blank" rel="noopener noreferrer" className="hover:text-gray-900">{link.name}</a></li>
+                  ))}
+                </ul>
+              </div>
+            </footer>
+          </HideOnHome>
           <HideOnHome><ChatBot /></HideOnHome>
         </ThemeProvider>
       </body>

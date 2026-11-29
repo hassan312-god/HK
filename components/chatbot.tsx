@@ -57,7 +57,7 @@ const ChatBot: React.FC = () => {
       return "Hassan propose des services en développement web (React, Next.js, TypeScript), création de sites, dashboards, et il se forme aussi en cybersécurité. Besoin d'un projet ou d'une consultation ?"
     }
     if (/(projet|portfolio|réalisation|travail|exemple)/.test(text)) {
-      return "Vous pouvez découvrir les projets de Hassan dans la section 'Projets' du site. Il a réalisé des dashboards, des sites e-commerce, des PWA, etc."
+      return "Vous pouvez découvrir les projets de Hassan dans la section 'Projets' du site. On y trouve par exemple CV Craft Pro, G.A Launcher ou Planify."
     }
     if (/(contact|email|mail|joindre|message)/.test(text)) {
       return "Pour contacter Hassan, utilisez le formulaire de contact ou envoyez-lui un email à hassan302025@outlook.fr. Il vous répondra rapidement !"
@@ -116,7 +116,7 @@ const ChatBot: React.FC = () => {
           pageUrl = '/services'
           pageLabel = 'Voir les services'
         } else if (textToSend === 'projets') {
-          botText = `${userName}, tu peux découvrir les projets de Hassan dans la section 'Projets' du site. Il a réalisé des dashboards, des sites e-commerce, des PWA, etc. Clique ci-dessous pour voir !`
+          botText = `${userName}, tu peux découvrir les projets de Hassan dans la section 'Projets' du site. On y trouve par exemple CV Craft Pro, G.A Launcher ou Planify. Clique ci-dessous pour voir !`
           pageUrl = '/projects'
           pageLabel = 'Voir les projets'
         } else if (textToSend === 'contact') {

@@ -1,44 +1,33 @@
 import type { Metadata } from "next";
-import { Card, PageShell, Section, Tags } from "@/components/page-shell";
+import { Cloud, Code, Database, LayoutGrid, Network, Palette, Terminal, Cpu } from "lucide-react";
+import { PageShell, Section, SkillCard, muted } from "@/components/page-shell";
 import { IT_SKILLS, WEB_SKILLS } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Compétences | Hassan Bacri KEITA" };
 
 const groups = [
-  { title: "Développement web (avancé)", categories: WEB_SKILLS },
-  { title: "IT & infrastructure (en formation)", categories: IT_SKILLS },
+  { eyebrow: "Développement web", heading: "Ce que je fais", categories: WEB_SKILLS, icons: [Code, Database, LayoutGrid, Palette] },
+  { eyebrow: "En formation", heading: "IT & infrastructure", categories: IT_SKILLS, icons: [Terminal, Network, Cloud, Cpu] },
 ];
 
 export default function SkillsPage() {
   return (
-    <PageShell title="Compétences" intro="Développement web et formation en cybersécurité.">
+    <PageShell>
       {groups.map((group) => (
-        <Section key={group.title} title={group.title}>
-          {group.categories.map((category) => (
-            <Card key={category.category} title={category.category}>
-              {category.skills.map((skill) => (
-                <div key={skill.name}>
-                  <div className="mb-1 flex justify-between text-sm">
-                    <span>{skill.name}</span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-1.5 rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </Card>
-          ))}
+        <Section key={group.heading} eyebrow={group.eyebrow} heading={group.heading}>
+          <div className="grid gap-y-12 md:grid-cols-2 lg:grid-cols-4">
+            {group.categories.map((category, i) => (
+              <SkillCard key={category.category} icon={group.icons[i]} heading={category.category}>
+                <ul className={`${muted} space-y-1`}>
+                  {category.skills.map((skill) => (
+                    <li key={skill.name}>{skill.name}</li>
+                  ))}
+                </ul>
+              </SkillCard>
+            ))}
+          </div>
         </Section>
       ))}
-      <Section title="Certifications & formations">
-        <Card title="En cours">
-          <Tags items={["CEH (Certified Ethical Hacker)", "OSCP (Offensive Security)", "CompTIA Security+"]} />
-        </Card>
-        <Card title="Plateformes d'entraînement">
-          <Tags items={["HackTheBox : 50+ machines résolues", "TryHackMe : 30+ modules complétés", "PortSwigger Web Security Academy"]} />
-        </Card>
-      </Section>
     </PageShell>
   );
 }

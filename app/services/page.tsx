@@ -1,34 +1,34 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Card, PageShell, Section, Tags } from "@/components/page-shell";
-import { Button } from "@/components/ui/button";
+import { Code, LayoutGrid, Network, Server, Shield, BarChart3 } from "lucide-react";
+import { PageShell, Section, SkillCard, button, muted, title } from "@/components/page-shell";
 import { IT_SERVICES, WEB_SERVICES } from "@/lib/constants";
 
 export const metadata: Metadata = { title: "Services | Hassan Bacri KEITA" };
 
 const groups = [
-  { title: "Développement web", services: WEB_SERVICES.map((s) => ({ ...s, items: s.features })) },
-  { title: "IT & infrastructure", services: IT_SERVICES.map((s) => ({ ...s, items: s.deliverables })) },
+  { heading: "Développement web", icons: [Code, BarChart3, LayoutGrid], services: WEB_SERVICES.map((s) => ({ ...s, items: s.features })) },
+  { heading: "IT & infrastructure", icons: [Server, Network, Shield], services: IT_SERVICES.map((s) => ({ ...s, items: s.deliverables })) },
 ];
 
 export default function ServicesPage() {
   return (
-    <PageShell title="Services" intro="Solutions en développement web, systèmes, réseaux et sécurité.">
+    <PageShell>
       {groups.map((group) => (
-        <Section key={group.title} title={group.title}>
-          {group.services.map((service) => (
-            <Card key={service.id} title={service.title}>
-              <p className="text-sm text-muted-foreground">{service.description}</p>
-              <Tags items={service.items} />
-              <div className="mt-auto pt-2">
-                <p className="font-bold text-primary">{service.pricing}</p>
-                <p className="text-xs text-muted-foreground">{service.pricingNote}</p>
-                <Button asChild className="mt-3 w-full">
-                  <Link href="/contact">Demander un devis</Link>
-                </Button>
-              </div>
-            </Card>
-          ))}
+        <Section key={group.heading} eyebrow="Services" heading={group.heading}>
+          <div className="grid gap-y-16 md:grid-cols-2 lg:grid-cols-3">
+            {group.services.map((service, i) => (
+              <SkillCard key={service.id} icon={group.icons[i]} heading={service.title}>
+                <p className={`${muted} mb-3`}>{service.description}</p>
+                <p className={`${muted} mb-4 text-sm`}>{service.items.join(" · ")}</p>
+                <div className="mt-auto">
+                  <p className={`${title} font-bold`}>{service.pricing}</p>
+                  <p className={`${muted} mb-4 text-xs`}>{service.pricingNote}</p>
+                  <Link href="/contact" className={button}>Demander un devis</Link>
+                </div>
+              </SkillCard>
+            ))}
+          </div>
         </Section>
       ))}
     </PageShell>

@@ -4,7 +4,7 @@ import { Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PERSONAL_INFO } from "@/lib/constants";
 
-const field = "mt-1 w-full rounded-md border bg-background px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-ring";
+const field = "mt-1 w-full border-b border-gray-300 bg-transparent py-2 text-base font-normal focus:border-gray-900 focus:outline-none";
 const subjects = ["Développement Web", "Test d'intrusion", "Consultation", "Autre"];
 
 export default function ContactForm() {
@@ -20,7 +20,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4 rounded-xl border bg-card p-5">
+    <form onSubmit={onSubmit} className="space-y-6">
       <label className="block text-sm font-medium">
         Nom complet
         <input name="name" required className={field} />
@@ -40,7 +40,7 @@ export default function ContactForm() {
         Message
         <textarea name="message" required rows={6} className={field} />
       </label>
-      <Button type="submit" size="lg" className="w-full gap-2">
+      <Button type="submit" className="w-full gap-2 bg-gray-900 text-xs font-bold uppercase text-white md:ml-auto md:flex md:w-fit">
         <Send className="h-4 w-4" /> Envoyer le message
       </Button>
     </form>
